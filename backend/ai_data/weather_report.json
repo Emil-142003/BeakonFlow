@@ -1,0 +1,270 @@
+{
+ "task": "Chance of 64.5 mm or more in one day, within the next 3 days",
+ "chosen_model": "Random forest",
+ "data": {
+  "source": "ECMWF IFS daily weather from Open-Meteo",
+  "from": "2017-01-02",
+  "to": "2026-12-12",
+  "districts": 14,
+  "district_days": 50386,
+  "heavy_rain_cases": 1251,
+  "parts": {
+   "train": {
+    "years": "2017-2022",
+    "cases": 29988,
+    "heavy": 822
+   },
+   "validation": {
+    "years": "2023",
+    "cases": 5068,
+    "heavy": 70
+   },
+   "test": {
+    "years": "2024-2026",
+    "cases": 15036,
+    "heavy": 359
+   }
+  }
+ },
+ "results": {
+  "Logistic regression": {
+   "limit": 0.19,
+   "validation": {
+    "average_precision": 0.177,
+    "roc_auc": 0.81,
+    "precision": 0.556,
+    "recall": 0.214,
+    "f1": 0.309,
+    "hits": 15,
+    "false_alarms": 12,
+    "misses": 55,
+    "correct_quiet_days": 4986
+   },
+   "test": {
+    "average_precision": 0.312,
+    "roc_auc": 0.937,
+    "precision": 0.376,
+    "recall": 0.387,
+    "f1": 0.381,
+    "hits": 139,
+    "false_alarms": 231,
+    "misses": 220,
+    "correct_quiet_days": 14446
+   }
+  },
+  "Random forest": {
+   "limit": 0.1278,
+   "validation": {
+    "average_precision": 0.205,
+    "roc_auc": 0.823,
+    "precision": 0.3,
+    "recall": 0.3,
+    "f1": 0.3,
+    "hits": 21,
+    "false_alarms": 49,
+    "misses": 49,
+    "correct_quiet_days": 4949
+   },
+   "test": {
+    "average_precision": 0.337,
+    "roc_auc": 0.934,
+    "precision": 0.308,
+    "recall": 0.588,
+    "f1": 0.404,
+    "hits": 211,
+    "false_alarms": 474,
+    "misses": 148,
+    "correct_quiet_days": 14203
+   }
+  },
+  "Gradient boosting": {
+   "limit": 0.1599,
+   "validation": {
+    "average_precision": 0.183,
+    "roc_auc": 0.8,
+    "precision": 0.632,
+    "recall": 0.171,
+    "f1": 0.27,
+    "hits": 12,
+    "false_alarms": 7,
+    "misses": 58,
+    "correct_quiet_days": 4991
+   },
+   "test": {
+    "average_precision": 0.316,
+    "roc_auc": 0.933,
+    "precision": 0.367,
+    "recall": 0.437,
+    "f1": 0.399,
+    "hits": 157,
+    "false_alarms": 271,
+    "misses": 202,
+    "correct_quiet_days": 14406
+   }
+  },
+  "Usual for the district and month": {
+   "limit": 0.0961,
+   "validation": {
+    "average_precision": 0.039,
+    "roc_auc": 0.711,
+    "precision": 0.062,
+    "recall": 0.3,
+    "f1": 0.102,
+    "hits": 21,
+    "false_alarms": 319,
+    "misses": 49,
+    "correct_quiet_days": 4679
+   },
+   "test": {
+    "average_precision": 0.075,
+    "roc_auc": 0.823,
+    "precision": 0.077,
+    "recall": 0.22,
+    "f1": 0.115,
+    "hits": 79,
+    "false_alarms": 941,
+    "misses": 280,
+    "correct_quiet_days": 13736
+   }
+  },
+  "Rain in the last 3 days": {
+   "limit": 132.1,
+   "validation": {
+    "average_precision": 0.073,
+    "roc_auc": 0.819,
+    "precision": 0.159,
+    "recall": 0.143,
+    "f1": 0.15,
+    "hits": 10,
+    "false_alarms": 53,
+    "misses": 60,
+    "correct_quiet_days": 4945
+   },
+   "test": {
+    "average_precision": 0.247,
+    "roc_auc": 0.904,
+    "precision": 0.277,
+    "recall": 0.242,
+    "f1": 0.259,
+    "hits": 87,
+    "false_alarms": 227,
+    "misses": 272,
+    "correct_quiet_days": 14450
+   }
+  }
+ },
+ "brier": {
+  "model": 0.0189,
+  "usual": 0.0226
+ },
+ "reliability": [
+  {
+   "predicted": "0-2%",
+   "cases": 10544,
+   "average_predicted": 0.5,
+   "actually_happened": 0.2
+  },
+  {
+   "predicted": "2-5%",
+   "cases": 2365,
+   "average_predicted": 3.2,
+   "actually_happened": 1.2
+  },
+  {
+   "predicted": "5-10%",
+   "cases": 1163,
+   "average_predicted": 6.9,
+   "actually_happened": 5.2
+  },
+  {
+   "predicted": "10-20%",
+   "cases": 648,
+   "average_predicted": 13.9,
+   "actually_happened": 18.7
+  },
+  {
+   "predicted": "20-40%",
+   "cases": 266,
+   "average_predicted": 26.1,
+   "actually_happened": 38.0
+  },
+  {
+   "predicted": "40-100%",
+   "cases": 50,
+   "average_predicted": 46.6,
+   "actually_happened": 52.0
+  }
+ ],
+ "against_the_ordinary_forecast": {
+  "cases": 14784,
+  "heavy": 359,
+  "from": "2024-01-01",
+  "to": "2026-12-09",
+  "Ordinary forecast says 64.5 mm or more": {
+   "average_precision": 0.345,
+   "roc_auc": 0.927,
+   "precision": 0.547,
+   "recall": 0.209,
+   "f1": 0.302,
+   "hits": 75,
+   "false_alarms": 62,
+   "misses": 284,
+   "correct_quiet_days": 14363
+  },
+  "Random forest": {
+   "average_precision": 0.337,
+   "roc_auc": 0.933,
+   "precision": 0.308,
+   "recall": 0.588,
+   "f1": 0.404,
+   "hits": 211,
+   "false_alarms": 475,
+   "misses": 148,
+   "correct_quiet_days": 13950
+  },
+  "Either of the two warns": {
+   "average_precision": 0.221,
+   "roc_auc": 0.816,
+   "precision": 0.318,
+   "recall": 0.669,
+   "f1": 0.431,
+   "hits": 240,
+   "false_alarms": 514,
+   "misses": 119,
+   "correct_quiet_days": 13911
+  }
+ },
+ "inputs": [
+  "precipitation_sum",
+  "temperature_2m_mean",
+  "dew_point_2m_mean",
+  "relative_humidity_2m_mean",
+  "surface_pressure_mean",
+  "wind_speed_10m_max",
+  "cloud_cover_mean",
+  "wind_from_west",
+  "wind_from_south",
+  "rain_sum_3d",
+  "rain_sum_7d",
+  "rain_sum_14d",
+  "rain_sum_30d",
+  "rain_max_7d",
+  "surface_pressure_mean_change_1d",
+  "surface_pressure_mean_change_3d",
+  "dew_point_2m_mean_change_1d",
+  "dew_point_2m_mean_change_3d",
+  "cloud_cover_mean_change_1d",
+  "cloud_cover_mean_change_3d",
+  "wind_from_west_change_1d",
+  "wind_from_west_change_3d",
+  "pressure_vs_30d",
+  "kerala_mean_rain",
+  "kerala_mean_rain_max_7d",
+  "kerala_mean_west_wind",
+  "kerala_max_rain",
+  "season_sin",
+  "season_cos",
+  "district_no"
+ ],
+ "scikit_learn": "1.10.0"
+}

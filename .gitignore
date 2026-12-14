@@ -1,0 +1,21 @@
+# Secrets: never upload these
+serviceAccountKey*.json
+*firebase-adminsdk*.json
+.env
+.env.*
+!.env.example
+*.csv
+!backend/ai_data/*.csv
+*.jks
+*.keystore
+key.properties
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# System and editor files
+.DS_Store
+.idea/
+.vscode/
